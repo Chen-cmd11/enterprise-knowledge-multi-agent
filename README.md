@@ -2,39 +2,39 @@
 
 企业知识库多 Agent 问答示例项目，基于 FastAPI、LangGraph、Milvus Lite 和 OpenAI-compatible API 构建 RAG 工作流。
 
-## Features
+## 功能特性
 
 - Ingest Agent: 文档解析、切片、向量化入库
 - Retrieve Agent: Milvus Lite 向量检索 + BM25 关键词召回
 - Answer Agent: 基于检索上下文生成回答
 - Critic Agent: 对回答质量进行检查并补充建议
-- Simple Frontend: 轻量 HTML 页面用于本地演示
+- Simple Frontend: 轻量级 HTML 前端页面，用于本地演示
 
-## Demo
+## 演示截图
 
-![Frontend upload and QA interface](docs/screenshots/frontend-upload.png)
+![前端上传与问答界面](docs/screenshots/frontend-upload.png)
 
-The frontend provides:
+前端页面提供：
 
-- Batch upload for `.txt`, `.pdf`, `.docx`, and `.xlsx` knowledge-base files
-- Role and department selectors for simple ACL-style retrieval filtering
-- Question answering with answer, sources, review, and trace panels
+- 批量上传 `.txt`、`.pdf`、`.docx`、`.xlsx` 知识库文件
+- 角色和部门选择，用于演示简单的 ACL 检索过滤
+- 问答结果展示，包括答案、来源、质量检查和执行轨迹
 
-## Project Structure
+## 项目结构
 
 ```text
 .
-├── app/              # FastAPI app and multi-agent RAG workflow
-├── data/             # Local knowledge-base files ignored by Git
-├── docs/             # Optional screenshots and documentation assets
-├── frontend/         # Static frontend demo
-├── scripts/          # Utility scripts
-├── .env.example      # Example environment variables
-├── requirements.txt  # Python dependencies
+├── app/              # FastAPI 应用和多 Agent RAG 工作流
+├── data/             # 本地知识库文件目录，默认不提交到 Git
+├── docs/             # 截图和文档资源
+├── frontend/         # 静态前端演示页面
+├── scripts/          # 工具脚本
+├── .env.example      # 环境变量示例
+├── requirements.txt  # Python 依赖
 └── README.md
 ```
 
-## Setup
+## 安装依赖
 
 ```bash
 python3 -m venv .venv
@@ -43,7 +43,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and configure at least:
+编辑 `.env`，至少配置以下变量：
 
 - `LLM_API_KEY`
 - `LLM_BASE_URL`
@@ -51,38 +51,38 @@ Edit `.env` and configure at least:
 - `EMBEDDING_MODEL`
 - `VECTOR_DIM`
 
-`VECTOR_DIM` must match the embedding model output dimension.
+`VECTOR_DIM` 必须与 embedding 模型输出向量维度一致。
 
-## Build The Knowledge Index
+## 构建知识库索引
 
-Put knowledge files in `data/`. Supported formats:
+把知识库文件放到 `data/` 目录。支持格式：
 
 - `.txt`
 - `.pdf`
 - `.docx`
 - `.xlsx`
 
-Then build the local Milvus Lite index:
+然后构建本地 Milvus Lite 索引：
 
 ```bash
 python3 scripts/ingest.py
 ```
 
-This generates local runtime files such as `data/milvus_lite.db`, `data/index.json`, and `data/audit.log`. The whole `data/` directory is ignored by Git except for `data/README.md`, so knowledge-base files and generated indexes stay local.
+该命令会生成 `data/milvus_lite.db`、`data/index.json`、`data/audit.log` 等本地运行文件。除了 `data/README.md`，整个 `data/` 目录默认都会被 Git 忽略，因此知识库文件和生成的索引只保留在本地。
 
-## Run Backend
+## 启动后端
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-Health check:
+健康检查：
 
 ```bash
 curl http://127.0.0.1:8000/health
 ```
 
-Ask a question:
+调用问答接口：
 
 ```bash
 curl -X POST http://127.0.0.1:8000/qa \
@@ -90,26 +90,26 @@ curl -X POST http://127.0.0.1:8000/qa \
   -d '{"question":"公司请假制度是什么？"}'
 ```
 
-## Run Frontend
+## 启动前端
 
 ```bash
 cd frontend
 python3 -m http.server 5500
 ```
 
-Open:
+浏览器打开：
 
 ```text
 http://127.0.0.1:5500
 ```
 
-The backend must be running at `http://127.0.0.1:8000`.
+前端默认调用 `http://127.0.0.1:8000`，因此需要先启动后端服务。
 
-## Typical Workflow
+## 使用流程
 
-1. Configure `.env`.
-2. Start the backend.
-3. Open the frontend.
-4. Upload local knowledge-base files.
-5. Rebuild the index from the frontend or run `python3 scripts/ingest.py`.
-6. Ask questions and review sources.
+1. 配置 `.env`。
+2. 启动后端服务。
+3. 打开前端页面。
+4. 上传本地知识库文件。
+5. 在前端重建索引，或运行 `python3 scripts/ingest.py`。
+6. 提问并查看答案来源。
