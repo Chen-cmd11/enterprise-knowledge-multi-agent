@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业知识库智能问答系统</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #fff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-dark: #0b5e58;
+      --line: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #e6f4f1 0%, var(--bg) 28%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+
+    .header {
+      margin-bottom: 14px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 170px 170px 140px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    textarea,
+    select,
+    button,
+    input[type=file] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .options {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .content-box {
+      min-height: 220px;
+      line-height: 1.7;
+      color: #111827;
+    }
+
+    .placeholder {
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+
+    pre {
+      margin: 0;
+      background: #0b1020;
+      color: #dbeafe;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 260px;
+      overflow: auto;
+      font-size: 12px;
+    }
+
+    .status-text {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .md-content {
+      line-height: 1.75;
+    }
+
+    .md-content h1,
+    .md-content h2,
+    .md-content h3,
+    .md-content h4 {
+      margin: 12px 0 8px;
+    }
+
+    .md-content p {
+      margin: 8px 0;
+    }
+
+    .md-content ul,
+    .md-content ol {
+      margin: 8px 0 8px 20px;
+    }
+
+    .md-content code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    .md-content pre {
+      background: #0b1020;
+      color: #dbeafe;
+      border-radius: 10px;
+      padding: 10px;
+      overflow: auto;
+    }
+
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .md-content th,
+    .md-content td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    @media (max-width:960px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">企业知识库智能问答系统</h1>
+    </div>
+
+    <div class="panel">
+      <div class="form-grid">
+        <textarea id="question" placeholder="请输入问题，例如：对比Q3和Q4销售并分析异常原因"></textarea>
+        <select id="role">
+          <option value="employee">角色：普通员工</option>
+          <option value="manager" selected>角色：经理</option>
+          <option value="hr">角色：HR</option>
+        </select>
+        <select id="dept">
+          <option value="general">部门：通用</option>
+          <option value="sales" selected>部门：销售</option>
+          <option value="hr">部门：人力</option>
+        </select>
+        <button id="askBtn">提交提问</button>
+      </div>
+
+      <label class="options"><input id="detail" type="checkbox" />详细模式（长报告）</label>
+    </div>
+
+    <div class="panel">
+      <h3 class="section-title">知识库上传（支持批量）</h3>
+      <div class="form-grid" style="grid-template-columns: 1fr 180px;">
+        <input id="kbFiles" type="file" multiple accept=".txt,.pdf,.docx,.xlsx" />
+        <button id="uploadBtn">上传并重建索引</button>
+      </div>
+      <div id="uploadResult" class="status-text" style="margin-top:8px;">未上传</div>
+    </div>
+
+    <div class="grid-main">
+      <div class="panel">
+        <h3 class="section-title">答案</h3>
+        <div id="answer" class="content-box placeholder">等待提问...</div>
+      </div>
+    </div>
+
+    <div class="grid-bottom">
+      <div class="panel">
+        <h3 class="section-title">证据来源</h3>
+        <table id="sourcesTbl">
+          <thead>
+            <tr>
+              <th>文档</th>
+              <th>融合分</th>
+              <th>向量分</th>
+              <th>BM25分</th>
+              <th>权限</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3 class="section-title">Agent执行轨迹</h3>
+        <pre id="trace">[]</pre>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="section-title">系统状态</h3>
+      <div id="status" class="status-text">就绪</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const API_BASE = 'http://127.0.0.1:8000';
+    const askBtn = document.getElementById('askBtn');
+    const uploadBtn = document.getElementById('uploadBtn');
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.style.color = isError ? '#b91c1c' : '#6b7280';
+    }
+
+    function renderMarkdown(el, text) {
+      const raw = (text || '').trim();
+      if (!raw) { el.textContent = ''; return; }
+      if (window.marked) {
+        el.innerHTML = `<div class="md-content">${marked.parse(raw)}</div>`;
+      } else {
+        el.textContent = raw;
+      }
+    }
+
+    function renderSources(sources) {
+      const tbody = document.querySelector('#sourcesTbl tbody');
+      tbody.innerHTML = '';
+      for (const s of (sources || [])) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${s.source || ''}</td><td>${s.score ?? ''}</td><td>${s.vector_score ?? ''}</td><td>${s.bm25_score ?? ''}</td><td>${s.acl_roles || '*'} / ${s.acl_depts || '*'}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    uploadBtn.addEventListener('click', async () => {
+      const filesEl = document.getElementById('kbFiles');
+      const outEl = document.getElementById('uploadResult');
+      if (!filesEl.files || filesEl.files.length === 0) {
+        outEl.textContent = '请先选择至少一个支持的文件';
+        outEl.style.color = '#b91c1c';
+        return;
+      }
+
+      const form = new FormData();
+      for (const f of filesEl.files) form.append('files', f);
+
+      uploadBtn.disabled = true;
+      outEl.textContent = '上传并重建索引中...';
+      outEl.style.color = '#6b7280';
+
+      try {
+        const resp = await fetch(`${API_BASE}/kb/upload-batch`, { method: 'POST', body: form });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const saved = (data.saved || []).length;
+        const skipped = (data.skipped || []).length;
+        const chunks = data.indexed ? data.indexed.indexed_chunks : 0;
+        outEl.textContent = `上传完成：保存 ${saved} 个，跳过 ${skipped} 个；重建索引分块 ${chunks} 条。`;
+        outEl.style.color = '#0f766e';
+      } catch (e) {
+        outEl.textContent = `上传失败：${e.message}`;
+        outEl.style.color = '#b91c1c';
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    });
+
+    askBtn.addEventListener('click', async () => {
+      const question = document.getElementById('question').value.trim();
+      const role = document.getElementById('role').value;
+      const dept = document.getElementById('dept').value;
+      const detail = document.getElementById('detail').checked;
+
+      if (!question) { setStatus('请输入问题后再提交。', true); return; }
+
+      askBtn.disabled = true;
+      setStatus('请求处理中...');
+      document.getElementById('answer').textContent = '生成中...';
+
+      try {
+        const resp = await fetch(`${API_BASE}/qa`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, user_id: 'demo_user', role, dept, detail }),
+        });
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+        const data = await resp.json();
+        renderMarkdown(document.getElementById('answer'), data.answer || '');
+        renderSources(data.sources || []);
+        document.getElementById('trace').textContent = JSON.stringify(data.trace || [], null, 2);
+        setStatus('请求完成。');
+      } catch (err) {
+        setStatus(`请求失败：${err.message}`, true);
+      } finally {
+        askBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>
