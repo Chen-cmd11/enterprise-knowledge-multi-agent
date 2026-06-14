@@ -113,24 +113,3 @@ The backend must be running at `http://127.0.0.1:8000`.
 4. Upload local knowledge-base files.
 5. Rebuild the index from the frontend or run `python3 scripts/ingest.py`.
 6. Ask questions and review sources.
-
-## Notes For GitHub Publishing
-
-- Do not commit `.env`; commit `.env.example` only.
-- Do not commit `.venv`, `__pycache__`, local Milvus databases, generated indexes, or logs.
-- Knowledge-base files in `data/` are ignored by default.
-- The repository keeps only `data/README.md` so the directory purpose is clear.
-
-## Publish To GitHub
-
-Create an empty GitHub repository, then run:
-
-```bash
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/enterprise-knowledge-multi-agent.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
